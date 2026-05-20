@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutaris — A tua vida, organizada por IA</title>
+
+  <!-- SEO -->
+  <meta name="description" content="O primeiro assistente de vida com IA pensado em português. Tarefas, finanças, hábitos e bem-estar — tudo num só lugar." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tutaris — A tua vida, organizada por IA" />
+  <meta property="og:description" content="O primeiro assistente de vida com IA pensado em português. Junta-te à lista de acesso antecipado." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tutaris.app" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tutaris — A tua vida, organizada por IA" />
+  <meta name="twitter:description" content="O primeiro assistente de vida com IA pensado em português." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:       #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-glow:  rgba(124, 58, 237, 0.35);
+      --blue:         #3b82f6;
+      --bg:           #07070f;
+      --surface:      rgba(255, 255, 255, 0.04);
+      --surface-h:    rgba(255, 255, 255, 0.07);
+      --border:       rgba(255, 255, 255, 0.08);
+      --border-p:     rgba(124, 58, 237, 0.4);
+      --text:         #f0f0ff;
+      --muted:        rgba(240, 240, 255, 0.5);
+      --radius:       20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .g-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 50%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(7, 7, 15, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; font-weight: 900; color: #fff;
+      flex-shrink: 0; letter-spacing: -1px;
+    }
+
+    .nav-logo span { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+
+    .nav-cta {
+      background: var(--purple); color: #fff; border: none;
+      padding: 10px 22px; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .nav-cta:hover { background: #6d28d9; transform: translateY(-1px); box-shadow: 0 8px 24px var(--purple-glow); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 40px 80px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663040944722/CRgiXfAUBLsA9KarSmmzxj/tutaris_hero_bg-MYEccR4vNLNoknkSGMZoNV.webp');
+      background-size: cover; background-position: center right; opacity: 0.45;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, var(--bg) 30%, transparent 65%),
+        linear-gradient(to top, var(--bg) 0%, transparent 35%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px; width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--purple-light); margin-bottom: 24px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--purple-light);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -2px; margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      line-height: 1.7; max-width: 480px; margin-bottom: 36px;
+    }
+
+    /* Forms */
+    .hero-form, .cta-form {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+
+    .form-input {
+      flex: 1; min-width: 220px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border); border-radius: 50px;
+      padding: 14px 22px; font-size: 0.95rem; color: var(--text);
+      outline: none; transition: border-color 0.2s; font-family: inherit;
+    }
+    .form-input::placeholder { color: var(--muted); }
+    .form-input:focus { border-color: var(--purple); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), #5b21b6);
+      color: #fff; border: none; padding: 14px 28px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: all 0.25s; white-space: nowrap;
+      box-shadow: 0 8px 32px var(--purple-glow); font-family: inherit;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,0.5); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .hero-note { font-size: 0.8rem; color: var(--muted); }
+
+    .form-msg {
+      display: none; padding: 12px 20px; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600; margin-top: 14px;
+    }
+    .form-msg.success  { background: rgba(34,197,94,0.1);  border: 1px solid rgba(34,197,94,0.35);  color: #4ade80; }
+    .form-msg.error    { background: rgba(239,68,68,0.1);   border: 1px solid rgba(239,68,68,0.35);   color: #f87171; }
+    .form-msg.duplicate{ background: rgba(251,191,36,0.1);  border: 1px solid rgba(251,191,36,0.35);  color: #fbbf24; }
+
+    .hero-phone { display: flex; justify-content: center; align-items: center; }
+    .hero-phone img {
+      width: 100%; max-width: 300px;
+      filter: drop-shadow(0 40px 80px rgba(124,58,237,0.4));
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+
+    /* ─── STATS ─── */
+    .stats {
+      padding: 52px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.6rem; font-weight: 900; letter-spacing: -2px; line-height: 1;
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 100px 40px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--purple-light); margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1.5px;
+      line-height: 1.15; margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--muted);
+      max-width: 520px; line-height: 1.7; margin-bottom: 60px;
+    }
+
+    /* ─── FEATURES GRID ─── */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px 28px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feature-card:hover { border-color: var(--border-p); transform: translateY(-4px); background: var(--surface-h); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 52px; height: 52px; background: rgba(124,58,237,0.12);
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p  { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── BRAIN SECTION ─── */
+    .brain-section {
+      padding: 100px 40px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(124,58,237,0.07) 0%, transparent 70%);
+    }
+    .brain-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .brain-messages { display: flex; flex-direction: column; gap: 14px; }
+    .brain-msg {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 22px;
+      font-size: 0.88rem; line-height: 1.6; color: var(--text);
+    }
+    .brain-msg.ai { border-color: rgba(124,58,237,0.3); background: rgba(124,58,237,0.07); }
+    .brain-msg .sender {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .brain-msg.ai   .sender { color: var(--purple-light); }
+    .brain-msg.user .sender { color: var(--muted); }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 40px; margin-top: 60px; position: relative;
+    }
+    .steps::before {
+      content: ''; position: absolute; top: 27px; left: 16.6%; right: 16.6%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-p), transparent);
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(124,58,237,0.1); border: 1px solid var(--border-p);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; color: var(--purple-light);
+      margin: 0 auto 20px;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .step p  { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── COMPARISON ─── */
+    .comparison-table {
+      width: 100%; border-collapse: collapse; margin-top: 50px;
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 16px 24px; text-align: center;
+      font-size: 0.875rem; border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+      background: rgba(255,255,255,0.03);
+    }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child { text-align: left; color: var(--muted); }
+    .comparison-table th.tutaris { color: var(--purple-light); }
+    .comparison-table td.tutaris { color: var(--text); }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .check   { color: #4ade80; }
+    .cross   { color: #f87171; font-size: 0.8rem; }
+    .partial { color: #fbbf24; font-size: 0.78rem; }
+
+    /* ─── PRICING ─── */
+    .pricing-cards {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 24px; max-width: 760px; margin: 60px auto 0;
+    }
+    .pricing-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 32px;
+      text-align: center; position: relative;
+    }
+    .pricing-card.featured { border-color: var(--purple); background: rgba(124,58,237,0.07); }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--purple), #5b21b6);
+      color: #fff; font-size: 0.72rem; font-weight: 700;
+      padding: 5px 16px; border-radius: 50px; white-space: nowrap;
+    }
+    .pricing-period { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .pricing-price  { font-size: 3rem; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 4px; }
+    .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .pricing-equiv { font-size: 0.78rem; color: var(--purple-light); margin-bottom: 28px; min-height: 1.2em; }
+    .pricing-features { list-style: none; text-align: left; margin-bottom: 28px; }
+    .pricing-features li {
+      font-size: 0.875rem; color: var(--muted);
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li::before { content: '✓'; color: var(--purple-light); font-weight: 700; }
+    .pricing-note { font-size: 0.78rem; color: var(--muted); margin-top: 28px; text-align: center; }
+
+    .btn-outline {
+      width: 100%; background: transparent; border: 1px solid var(--purple);
+      color: var(--purple-light); padding: 14px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .btn-outline:hover { background: rgba(124,58,237,0.12); }
+
+    .btn-primary-full {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), #5b21b6);
+      color: #fff; border: none; padding: 14px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: all 0.25s; box-shadow: 0 8px 32px var(--purple-glow);
+      font-family: inherit;
+    }
+    .btn-primary-full:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,0.5); }
+
+    /* ─── CTA FINAL ─── */
+    .cta-final {
+      padding: 120px 40px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-final::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-final h2 { font-size: clamp(2rem,4vw,3.2rem); font-weight: 900; letter-spacing: -2px; margin-bottom: 16px; position: relative; }
+    .cta-final > p { font-size: 1rem; color: var(--muted); margin-bottom: 40px; position: relative; }
+    .cta-form { justify-content: center; position: relative; }
+    .cta-form .form-input { width: 300px; flex: none; }
+    .cta-msgs { margin-top: 12px; }
+    .cta-msgs .form-msg { display: none; max-width: 420px; margin: 0 auto; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo .logo-mark { width: 28px; height: 28px; border-radius: 8px; font-size: 0.82rem; }
+    .footer-logo span { font-size: 1rem; font-weight: 700; }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .hero { padding: 90px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-sub { margin: 0 auto 36px; }
+      .hero-form { justify-content: center; }
+      .hero-note { text-align: center; }
+      .hero-phone { order: -1; }
+      .hero-phone img { max-width: 200px; }
+      .stats { padding: 40px 20px; }
+      .stats-inner { gap: 32px; }
+      .section, .brain-section, .cta-final { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr; gap: 16px; }
+      .brain-inner { grid-template-columns: 1fr; gap: 40px; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .steps::before { display: none; }
+      .comparison-table th, .comparison-table td { padding: 12px 12px; font-size: 0.8rem; }
+      .pricing-cards { grid-template-columns: 1fr; max-width: 400px; }
+      .cta-form .form-input { width: 100%; flex: 1; }
+      footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">T</div>
+      <span>Tutaris</span>
+    </a>
+    <a href="#acesso" class="nav-cta">Acesso antecipado</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Acesso antecipado — beta gratuito
+        </div>
+        <h1>A tua vida,<br /><span class="g-text">finalmente organizada.</span></h1>
+        <p class="hero-sub">
+          O Tutaris é o primeiro sistema de vida integrado com IA pensado em português.
+          Tarefas, finanças, hábitos e bem-estar — tudo num só lugar, com um assistente que te conhece.
+        </p>
+        <form class="hero-form" id="hero-form" onsubmit="handleSubmit(event,'hero')">
+          <input class="form-input" type="email" placeholder="O teu melhor email" autocomplete="email" required />
+          <button class="btn-primary" type="submit" id="hero-btn">Quero acesso antecipado →</button>
+        </form>
+        <p class="hero-note">✦ Grátis durante o beta &nbsp;·&nbsp; Sem cartão de crédito &nbsp;·&nbsp; Cancela quando quiseres</p>
+        <div class="form-msg success"   id="hero-success">🎉 Estás na lista! Avisamos quando abrirmos o acesso.</div>
+        <div class="form-msg duplicate" id="hero-duplicate">✓ Já estás na lista — ótimo! Vemo-nos em breve.</div>
+        <div class="form-msg error"     id="hero-error">Algo correu mal. Tenta de novo ou escreve-nos para <a href="mailto:geral@tutaris.com" style="color:inherit">geral@tutaris.com</a></div>
+      </div>
+      <div class="hero-phone">
+        <img
+          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663040944722/CRgiXfAUBLsA9KarSmmzxj/tutaris_phone_mockup-J7h3ajDqMe24j2zqKFw2wV.webp"
+          alt="Tutaris App — preview"
+          onerror="this.parentElement.style.display='none'"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Módulos integrados<br />numa só app</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">260M</div>
+        <div class="stat-label">Falantes de português<br />no mundo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0€</div>
+        <div class="stat-label">Para entrar<br />no beta</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7 dias</div>
+        <div class="stat-label">Garantia de devolução<br />sem perguntas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FEATURES ─── -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-tag">Funcionalidades</div>
+      <h2 class="section-title">Tudo o que precisas.<br />Num só lugar.</h2>
+      <p class="section-sub">
+        Chega de saltar entre 6 apps diferentes. O Tutaris integra tudo e faz com que as peças falem umas com as outras.
+      </p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>Tarefas Inteligentes</h3>
+          <p>O BRAIN prioriza as tuas tarefas com base na tua energia, disponibilidade e objetivos. Nunca mais te perdes no que fazer a seguir.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💸</div>
+          <h3>Finanças Pessoais</h3>
+          <p>Controla receitas, despesas e objetivos financeiros. O BRAIN alerta-te quando estás a gastar acima da média e sugere ajustes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>Hábitos & Streak</h3>
+          <p>Constrói hábitos com um sistema de streak que prende. Cada dia que cumpres, subes de nível e ganhas XP. Perder o streak dói — e é isso que te mantém.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>BRAIN — Assistente IA</h3>
+          <p>Não é um chatbot genérico. O BRAIN conhece os teus padrões, os teus objetivos e o teu ritmo. Faz perguntas certas. Aprende contigo todos os dias.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>LifeScore</h3>
+          <p>Avalia 6 dimensões da tua vida — saúde, produtividade, finanças, relações, bem-estar e crescimento. Descobre onde podes crescer mais.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Recap Diário</h3>
+          <p>O BRAIN analisa o teu dia e prepara o de amanhã. Uma notificação que vale a pena abrir. Uma rotina que se instala sem esforço.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BRAIN ─── -->
+  <section class="brain-section">
+    <div class="brain-inner">
+      <div>
+        <div class="section-tag">BRAIN IA</div>
+        <h2 class="section-title">Um assistente que<br /><span class="g-text">te conhece de verdade.</span></h2>
+        <p class="section-sub" style="margin-bottom:0">
+          O BRAIN não responde apenas às tuas perguntas — aprende os teus padrões ao longo do tempo e toma a iniciativa.
+          É a diferença entre uma ferramenta e um parceiro.
+        </p>
+      </div>
+      <div class="brain-messages">
+        <div class="brain-msg ai">
+          <div class="sender">🧠 BRAIN</div>
+          Reparei que às terças tens sempre energia mais baixa. Queres que mova as tarefas mais exigentes para quarta?
+        </div>
+        <div class="brain-msg user">
+          <div class="sender">Tu</div>
+          Sim, boa ideia. E lembra-me de fazer exercício hoje.
+        </div>
+        <div class="brain-msg ai">
+          <div class="sender">🧠 BRAIN</div>
+          Feito! Adicionei "Exercício 30 min" às 18h. Também notei que gastaste €340 em restaurantes este mês — 40% acima da tua média. Queres rever o orçamento?
+        </div>
+        <div class="brain-msg ai">
+          <div class="sender">🧠 BRAIN — Recap do dia 🌙</div>
+          Completaste 4 de 5 tarefas, mantiveste o streak por 12 dias e poupaste €80 vs. a semana passada. Amanhã tens 3 prioridades. Descansa bem.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="section">
+    <div class="section-inner" style="text-align:center">
+      <div class="section-tag">Como funciona</div>
+      <h2 class="section-title">Em 3 passos, a tua vida organizada.</h2>
+      <p class="section-sub" style="margin: 0 auto">
+        O onboarding foi desenhado para ser tão rápido quanto eficaz. Em menos de 3 minutos o BRAIN já te conhece.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Conta ao BRAIN quem és</h3>
+          <p>Um onboarding conversacional de 3 minutos. O BRAIN aprende os teus objetivos, os teus horários e os teus desafios.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>O BRAIN prepara o teu sistema</h3>
+          <p>Com base no teu perfil, cria o teu plano inicial, sugere hábitos e configura os módulos que fazem mais sentido para ti.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Vives. O BRAIN aprende.</h3>
+          <p>Cada interação torna o BRAIN mais preciso. Com o tempo, deixas de gerir a tua vida — passas a vivê-la.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── COMPARISON ─── -->
+  <section class="section">
+    <div class="section-inner" style="text-align:center">
+      <div class="section-tag">Comparação</div>
+      <h2 class="section-title">Uma app em vez de seis.</h2>
+      <p class="section-sub" style="margin:0 auto">
+        Calculámos o que as pessoas gastam tipicamente em apps separadas. O Tutaris substitui-as todas — por menos.
+      </p>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Funcionalidade</th>
+            <th class="tutaris">Tutaris</th>
+            <th>Apps separadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gestão de tarefas</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="partial">Todoist (~€5/mês)</span></td>
+          </tr>
+          <tr>
+            <td>Finanças pessoais</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="partial">YNAB (~€15/mês)</span></td>
+          </tr>
+          <tr>
+            <td>Diário pessoal</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="partial">Day One (~€3/mês)</span></td>
+          </tr>
+          <tr>
+            <td>Hábitos & streak</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="partial">Habitica (limitado)</span></td>
+          </tr>
+          <tr>
+            <td>Assistente IA em português</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="cross">✗ Não existe</span></td>
+          </tr>
+          <tr>
+            <td>LifeScore integrado</td>
+            <td class="tutaris check">✓</td>
+            <td><span class="cross">✗ Não existe</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:var(--text)">Preço total</td>
+            <td class="tutaris" style="color:var(--purple-light);font-weight:700">€14,99/mês</td>
+            <td style="color:#f87171;font-weight:700">~€23+/mês</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── PRICING ─── -->
+  <section class="section" id="acesso">
+    <div class="section-inner" style="text-align:center">
+      <div class="section-tag">Preços</div>
+      <h2 class="section-title">Simples. Transparente. Justo.</h2>
+      <p class="section-sub" style="margin:0 auto">
+        Começa grátis durante o beta. Quando lançarmos, escolhes o plano que faz sentido para ti.
+      </p>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-period">Mensal</div>
+          <div class="pricing-price">€14<span>,99/mês</span></div>
+          <div class="pricing-equiv">&nbsp;</div>
+          <ul class="pricing-features">
+            <li>Todas as funcionalidades</li>
+            <li>BRAIN IA ilimitado</li>
+            <li>LifeScore & Diário</li>
+            <li>Sincronização entre dispositivos</li>
+            <li>Garantia de 7 dias</li>
+          </ul>
+          <button class="btn-outline" onclick="document.getElementById('cta-email').focus()">Começar grátis no beta</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Mais popular · Poupas 47%</div>
+          <div class="pricing-period">Anual</div>
+          <div class="pricing-price">€94<span>,99/ano</span></div>
+          <div class="pricing-equiv">≈ €7,92/mês · Poupas €85/ano</div>
+          <ul class="pricing-features">
+            <li>Todas as funcionalidades</li>
+            <li>BRAIN IA ilimitado</li>
+            <li>LifeScore & Diário</li>
+            <li>Sincronização entre dispositivos</li>
+            <li>Garantia de 7 dias</li>
+          </ul>
+          <button class="btn-primary-full" onclick="document.getElementById('cta-email').focus()">Quero acesso antecipado</button>
+        </div>
+      </div>
+      <p class="pricing-note">✦ Disponível em breve na App Store e Google Play &nbsp;·&nbsp; 7 dias de garantia sem risco</p>
+    </div>
+  </section>
+
+  <!-- ─── CTA FINAL ─── -->
+  <section class="cta-final">
+    <h2>Pronto para ter a tua vida<br /><span class="g-text">finalmente organizada?</span></h2>
+    <p>Junta-te aos primeiros utilizadores do Tutaris. Acesso beta completamente gratuito.</p>
+    <form class="cta-form" id="cta-form" onsubmit="handleSubmit(event,'cta')">
+      <input class="form-input" id="cta-email" type="email" placeholder="O teu melhor email" autocomplete="email" required />
+      <button class="btn-primary" type="submit" id="cta-btn">Quero acesso antecipado →</button>
+    </form>
+    <div class="cta-msgs">
+      <div class="form-msg success"   id="cta-success">🎉 Estás na lista! Avisamos quando abrirmos o acesso.</div>
+      <div class="form-msg duplicate" id="cta-duplicate">✓ Já estás na lista — ótimo! Vemo-nos em breve.</div>
+      <div class="form-msg error"     id="cta-error">Algo correu mal. Tenta de novo ou escreve-nos para <a href="mailto:geral@tutaris.com" style="color:inherit">geral@tutaris.com</a></div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-mark">T</div>
+      <span>Tutaris</span>
+    </div>
+    <p>© 2026 Tutaris. Feito em Portugal, para o mundo lusófono.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacidade</a>
+      <a href="terms.html">Termos</a>
+      <a href="mailto:geral@tutaris.com">Contacto</a>
+    </div>
+  </footer>
+
+  <script>
+    /*
+     * SUPABASE WAITLIST — executar uma vez no SQL Editor do Supabase:
+     *
+     * CREATE TABLE public.waitlist (
+     *   id         UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
+     *   email      TEXT        NOT NULL UNIQUE,
+     *   source     TEXT        DEFAULT 'landing_page',
+     *   created_at TIMESTAMPTZ DEFAULT NOW()
+     * );
+     * ALTER TABLE public.waitlist ENABLE ROW LEVEL SECURITY;
+     * CREATE POLICY "anon_insert" ON public.waitlist
+     *   FOR INSERT TO anon WITH CHECK (true);
+     */
+
+    const SUPABASE_URL      = 'https://vwhdihrnifhndvnzglry.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3aGRpaHJuaWZobmR2bnpnbHJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExNjQ5MjUsImV4cCI6MjA3Njc0MDkyNX0.u9CeJ0eEy7g6cBwmsC562zgj_ugyL9A9aexU7dOxC1E';
+
+    async function addToWaitlist(email) {
+      return fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+        method: 'POST',
+        headers: {
+          'Content-Type':  'application/json',
+          'apikey':        SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Prefer':        'return=minimal',
+        },
+        body: JSON.stringify({ email, source: 'landing_page' }),
+      });
+    }
+
+    function showMsg(prefix, type) {
+      ['success', 'duplicate', 'error'].forEach(t => {
+        const el = document.getElementById(`${prefix}-${t}`);
+        if (el) el.style.display = t === type ? 'block' : 'none';
+      });
+    }
+
+    async function handleSubmit(e, prefix) {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value.trim();
+      const btn   = document.getElementById(`${prefix}-btn`);
+
+      btn.disabled    = true;
+      btn.textContent = 'A registar...';
+
+      try {
+        const res = await addToWaitlist(email);
+        if (res.status === 201 || res.ok) {
+          e.target.style.display = 'none';
+          showMsg(prefix, 'success');
+        } else if (res.status === 409) {
+          e.target.style.display = 'none';
+          showMsg(prefix, 'duplicate');
+        } else {
+          showMsg(prefix, 'error');
+          btn.disabled    = false;
+          btn.textContent = 'Quero acesso antecipado →';
+        }
+      } catch {
+        showMsg(prefix, 'error');
+        btn.disabled    = false;
+        btn.textContent = 'Quero acesso antecipado →';
+      }
+    }
+
+    // Scroll reveal — unobserve after trigger so it only fires once
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity   = '1';
+          entry.target.style.transform = 'translateY(0)';
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.feature-card, .brain-msg, .pricing-card, .step').forEach(el => {
+      el.style.opacity    = '0';
+      el.style.transform  = 'translateY(24px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
